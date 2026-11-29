@@ -53,6 +53,7 @@ class GameListActivity : AppCompatActivity() {
                 R.id.chipDropped -> GameStatus.DROPPED
                 else -> null
             }
+            refreshList()
         }
         //another placeholder for CA2
         findViewById<Button>(R.id.sortButton).setOnClickListener { showComingSoon() }
