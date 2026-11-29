@@ -108,6 +108,14 @@
                 android:text="@string/filter_dropped" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
+    <TextView
+        android:id="@+id/listHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:alpha="0.6"
+        android:text="@string/list_hint"
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/emptyText"

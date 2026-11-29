@@ -16,7 +16,9 @@ import com.google.android.material.chip.ChipGroup
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.textfield.TextInputEditText
 import org.setu.gamebacklog.models.GameStatus
-class GameListActivity : AppCompatActivity() {
+import org.setu.gamebacklog.models.GameListener
+import timber.log.Timber
+class GameListActivity : AppCompatActivity(), GameListener {
     private lateinit var adapter: GameAdapter
     private lateinit var emptyText: TextView
     private var searchQuery = ""
@@ -28,7 +30,7 @@ class GameListActivity : AppCompatActivity() {
 
         emptyText = findViewById(R.id.emptyText)
 
-        adapter = GameAdapter(games = AppData.games.findAll(), onEdit = {game -> editGame(game)}, onDelete = {game -> confirmDelete(game)})
+        adapter = GameAdapter(games = AppData.games.findAll(), listener = this)
 
         val recyclerView = findViewById<RecyclerView>(R.id.gamesRecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
@@ -59,6 +61,12 @@ class GameListActivity : AppCompatActivity() {
         findViewById<Button>(R.id.sortButton).setOnClickListener { showComingSoon() }
         refreshList()
     }
+    override fun onGameClick(game: GameModel) = editGame(game)
+
+    override fun onGameLongClick(game: GameModel): Boolean {
+        confirmDelete(game)
+        return true
+    }
 
     override fun onResume() {
         super.onResume()
@@ -77,15 +85,16 @@ class GameListActivity : AppCompatActivity() {
                     game.platform.contains(searchQuery, ignoreCase = true)
             matchesStatus && matchesSearch
         }
-
         adapter.updateGames(games)
         emptyText.visibility = if (games.isEmpty()) View.VISIBLE else View.GONE
         emptyText.setText(if (allGames.isEmpty()) R.string.empty_list else R.string.no_matches)
+        Timber.d("Showing ${games.size}/${allGames.size} games, filter=$statusFilter, query='$searchQuery'")
     }
     private fun editGame(game: GameModel) {
         val intent = Intent(this, AddEditActivity::class.java)
         intent.putExtra("id", game.id)
         startActivity(intent)
+        Timber.d("Editing game id=${game.id}")
     }
     private fun confirmDelete(game: GameModel){
         AlertDialog.Builder(this)
@@ -94,15 +103,17 @@ class GameListActivity : AppCompatActivity() {
             .setPositiveButton(R.string.delete) { _, _ ->
                 deleteGame(game)
             }
-            .setNegativeButton(R.string.cancel, null)
+            .setNegativeButton(R.string.cancel) { _, _ -> Timber.d("Delete cancelled id=${game.id}") }
             .show()
     }
     private fun deleteGame(game: GameModel){
         if(AppData.games.delete(game.id)){
             refreshList()
             Toast.makeText(this, getString(R.string.game_deleted, game.title), Toast.LENGTH_SHORT).show()
+            Timber.i("Deleted game id=${game.id}")
         }else{
             Toast.makeText(this, R.string.game_not_found, Toast.LENGTH_SHORT).show()
+            Timber.w("Delete failed, id=${game.id} not found")
         }
     }
     private fun showComingSoon() {

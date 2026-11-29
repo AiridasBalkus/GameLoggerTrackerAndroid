@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
+import timber.log.Timber
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -60,6 +61,7 @@ class AddEditActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.formTitle).setText(R.string.edit_game_title)
             findViewById<Button>(R.id.saveButton).setText(R.string.save_changes)
             loadExistingGame(id)
+
         }
     }
     private fun setupStatusSpinner(){
@@ -72,10 +74,12 @@ class AddEditActivity : AppCompatActivity() {
     private fun loadExistingGame(id: Long) {
         val game = AppData.games.findOne(id)
         if (game == null) {
+            Timber.w("Edit failed: game id=$id not found")
             Toast.makeText(this, R.string.game_not_found, Toast.LENGTH_SHORT).show()
             finish()
             return
         }
+        Timber.d("Loaded game id=${game.id} for editing")
         titleInput.setText(game.title)
         platformInput.setText(game.platform)
         statusSpinner.setSelection(game.status.ordinal)
@@ -87,6 +91,7 @@ class AddEditActivity : AppCompatActivity() {
         val title = titleInput.text.toString().trim()
 
         if(title.isEmpty()){
+            Timber.w("Validation failed: title is empty")
             titleInput.error = getString(R.string.error_title_required)
             return
         }
@@ -94,6 +99,7 @@ class AddEditActivity : AppCompatActivity() {
         val playtime = if(playtimeText.isEmpty()) 0 else playtimeText.toIntOrNull()
 
         if(playtime == null){
+            Timber.w("Validation failed: invalid playtime '$playtimeText'")
             playtimeInput.error = getString(R.string.error_playtime_invalid)
             return
         }
@@ -108,12 +114,15 @@ class AddEditActivity : AppCompatActivity() {
         val currentId = editingId
         if(currentId == null){
             AppData.games.create(game)
+            Timber.i("Game added id=${game.id}, status=${game.status}")
             Toast.makeText(this, R.string.game_added, Toast.LENGTH_SHORT).show()
         }else{
             game.id = currentId
             if(AppData.games.update(game)){
+                Timber.i("Game updated id=${game.id}, status=${game.status}")
                 Toast.makeText(this, R.string.game_updated, Toast.LENGTH_SHORT).show()
             }else{
+                Timber.w("Update failed: game id=$currentId not found")
                 Toast.makeText(this, R.string.game_not_found, Toast.LENGTH_SHORT).show()
             }
         }

@@ -10,7 +10,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.GameBacklogTracker">
+        android:theme="@style/Theme.GameBacklogTracker"
+        android:name=".GameBacklogApp">
         <activity
             android:name=".main.MainActivity"
             android:exported="true"
