@@ -15,6 +15,7 @@ import org.setu.gamebacklog.models.GameStatus
 import android.widget.TextView
 import android.widget.Toast
 import android.widget.ImageButton
+import timber.log.Timber
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,13 +47,17 @@ class MainActivity : AppCompatActivity() {
     }
     private fun updateStats() {
         val games = AppData.games.findAll()
+        val playing = games.count { it.status == GameStatus.PLAYING }
+        val completed = games.count { it.status == GameStatus.COMPLETED }
         findViewById<TextView>(R.id.statTotalCount).text = games.size.toString()
         findViewById<TextView>(R.id.statPlayingCount).text =
             games.count { it.status == GameStatus.PLAYING }.toString()
         findViewById<TextView>(R.id.statCompletedCount).text =
             games.count { it.status == GameStatus.COMPLETED }.toString()
+        Timber.d("Stats updated: total=${games.size}, playing=$playing, completed=$completed")
     }
     private fun showComingSoon() {
         Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show()
+        Timber.d("Placeholder feature tapped")
     }
 }

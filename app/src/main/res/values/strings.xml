@@ -27,10 +27,10 @@
     <string name="back_to_menu">Back to menu</string>
     <string name="no_matches">No games match your search or filter.</string>
     <!-- Game card -->
-    <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="platform_unknown">Unknown platform</string>
     <string name="playtime_hours">%1$d h played</string>
+    <string name="list_hint">Tap a game to edit or long-press to delete</string>
     <!-- Add / edit form -->
     <string name="add_game_title">Add Game</string>
     <string name="edit_game_title">Edit Game</string>

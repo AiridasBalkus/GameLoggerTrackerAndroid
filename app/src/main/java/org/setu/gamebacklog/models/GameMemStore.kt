@@ -1,12 +1,14 @@
 package org.setu.gamebacklog.models
 
 import java.util.concurrent.atomic.AtomicLong
+import timber.log.Timber
 
 class GameMemStore : GameStore {
     private val games = ArrayList<GameModel>()
     private val lastId = AtomicLong(0L)
 
     override fun findAll(): List<GameModel>{
+        Timber.d("findAll: ${games.size} games")
         return games
     }
     override fun findOne(id: Long): GameModel? {
@@ -15,6 +17,7 @@ class GameMemStore : GameStore {
     override fun create(game: GameModel) {
         game.id = lastId.incrementAndGet()
         games.add(game)
+        Timber.d("Store created game id=${game.id}")
     }
 
     override fun update(game: GameModel): Boolean {
@@ -26,8 +29,10 @@ class GameMemStore : GameStore {
             foundGame.rating = game.rating
             foundGame.playtimeHours = game.playtimeHours
             foundGame.notes = game.notes
+            Timber.d("Store updated game id=${game.id}")
             true
         }else{
+            Timber.w("Store update: id=${game.id} not found")
             false
         }
     }
@@ -36,8 +41,10 @@ class GameMemStore : GameStore {
         val foundGame = findOne(id)
         return if(foundGame != null){
             games.remove(foundGame)
+            Timber.d("Store deleted game id=$id")
             true
         }else{
+            Timber.w("Store delete: id=$id not found")
             false
         }
 

@@ -10,11 +10,11 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.gamebacklog.R
+import timber.log.Timber
 
 class GameAdapter(
     private var games: List<GameModel>,
-    private val onEdit: (GameModel) -> Unit,
-    private val onDelete: (GameModel) -> Unit
+    private val listener: GameListener
 ) : RecyclerView.Adapter<GameAdapter.GameViewHolder>() {
 
     class GameViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -24,8 +24,6 @@ class GameAdapter(
         val ratingBar: RatingBar = itemView.findViewById(R.id.cardRatingBar)
         val playtimeText: TextView = itemView.findViewById(R.id.playtimeText)
         val notesText: TextView = itemView.findViewById(R.id.notesText)
-        val editButton: Button = itemView.findViewById(R.id.editButton)
-        val deleteButton: Button = itemView.findViewById(R.id.deleteButton)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GameViewHolder {
@@ -54,8 +52,8 @@ class GameAdapter(
             holder.notesText.visibility = View.VISIBLE
             holder.notesText.text = game.notes
         }
-        holder.editButton.setOnClickListener { onEdit(game) }
-        holder.deleteButton.setOnClickListener { onDelete(game) }
+        holder.itemView.setOnClickListener { listener.onGameClick(game) }
+        holder.itemView.setOnLongClickListener { listener.onGameLongClick(game) }
     }
 
     override fun getItemCount(): Int = games.size
@@ -63,6 +61,7 @@ class GameAdapter(
     fun updateGames(newGames: List<GameModel>) {
         games = newGames
         notifyDataSetChanged()
+        Timber.d("Adapter updated with ${newGames.size} games")
     }
     private fun statusColor(status: GameStatus): Int = when (status) {
         GameStatus.WISHLIST -> R.color.status_wishlist
