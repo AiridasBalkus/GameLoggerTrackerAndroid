@@ -15,14 +15,8 @@ This an android application for keeping track of the games you want to play, are
 - Search games by title or platform as you type.
 - Filter the list by status using chips (All, Playing, Backlog, Completed, Wishlist, Dropped); search and filter combine.
 
-### CA2 Features (subject to change)
-There is already small placeholders for these and show a simple message "coming soon" or "Linking Steam, PlayStation and Xbox accounts is coming in a future update"
-- Sort the list
-- Cover art for each game
-- Statistic and Settings screens
-- User profile with potential integration with Steam, Xbox and maybe even PlayStation
-
-**NB** *Data is currently stored in memory, so games are cleared when the app is closed. Persitance is planned for CA2.*
+### CA2 Features
+- Games are saved to a JSON file (Gson) and reloaded when the app starts.
 
 ## Screenshots
 | Main menu | Game list | Add / edit |
