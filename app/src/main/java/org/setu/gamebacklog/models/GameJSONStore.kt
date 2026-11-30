@@ -26,12 +26,14 @@ class GameJSONStore(private val file: File) : GameStore {
     }
 
     override fun create(game: GameModel) {
+        game.validate()
         game.id = lastId.incrementAndGet()
         games.add(game)
         save()
         Timber.d("JSON store created game id=${game.id}")
     }
     override fun update(game: GameModel): Boolean {
+        game.validate()
         val foundGame = findOne(game.id)
         return if (foundGame != null) {
             foundGame.title = game.title
@@ -40,6 +42,7 @@ class GameJSONStore(private val file: File) : GameStore {
             foundGame.rating = game.rating
             foundGame.playtimeHours = game.playtimeHours
             foundGame.notes = game.notes
+            foundGame.coverUri = game.coverUri
             save()
             Timber.d("JSON store updated game id=${game.id}")
             true
