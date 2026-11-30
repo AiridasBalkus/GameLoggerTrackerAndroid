@@ -26,6 +26,7 @@
     <string name="empty_list">No games yet. Tap \"Add game\" to start your backlog!</string>
     <string name="back_to_menu">Back to menu</string>
     <string name="no_matches">No games match your search or filter.</string>
+    <string name="error_check_values">Please check the entered values.</string>
     <!-- Game card -->
     <string name="delete">Delete</string>
     <string name="platform_unknown">Unknown platform</string>
@@ -41,6 +42,8 @@
     <string name="hint_playtime">Playtime (hours)</string>
     <string name="hint_notes">Notes</string>
     <string name="add_cover_art">Add cover art</string>
+    <string name="change_cover_art">Change cover art</string>
+    <string name="cover_desc">Game cover art</string>
     <string name="save">Save</string>
     <string name="save_changes">Save changes</string>
     <string name="cancel">Cancel</string>

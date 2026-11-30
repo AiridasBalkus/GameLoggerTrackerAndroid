@@ -15,6 +15,15 @@ import androidx.core.view.WindowInsetsCompat
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
 import timber.log.Timber
+import android.content.Intent
+import android.net.Uri
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
+import coil3.load
+import coil3.request.crossfade
+import coil3.request.error
+import coil3.request.fallback
+import coil3.request.placeholder
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -25,6 +34,28 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var playtimeInput: EditText
     private lateinit var notesInput: EditText
     private var editingId: Long? = null
+
+    private lateinit var coverPreview: ImageView
+    private lateinit var coverButton: Button
+    private var selectedCoverUri: String? = null
+    private val coverPicker =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri == null) {
+                Timber.d("Cover picker cancelled")
+                return@registerForActivityResult
+            }
+            try {
+                contentResolver.takePersistableUriPermission(
+                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (e: SecurityException) {
+                Timber.w(e, "Persistable permission not granted for cover image")
+            }
+            selectedCoverUri = uri.toString()
+            showCover()
+            Timber.d("Cover selected")
+        }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +72,8 @@ class AddEditActivity : AppCompatActivity() {
         ratingBar = findViewById(R.id.ratingBar)
         playtimeInput = findViewById(R.id.playTimeInput)
         notesInput = findViewById(R.id.notesInput)
+        coverPreview = findViewById(R.id.coverPreview)
+        coverButton = findViewById(R.id.coverImageButton)
 
         setupStatusSpinner()
 
@@ -50,9 +83,8 @@ class AddEditActivity : AppCompatActivity() {
         findViewById<Button>(R.id.cancelButton).setOnClickListener {
             finish()
         }
-        //placeholder for CA2
-        findViewById<Button>(R.id.coverImageButton).setOnClickListener {
-            Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show()
+        coverButton.setOnClickListener {
+            coverPicker.launch(arrayOf("image/*"))
         }
 
         editingId = intent.getLongExtra("id", -1L).takeIf { it != -1L }
@@ -63,6 +95,17 @@ class AddEditActivity : AppCompatActivity() {
             loadExistingGame(id)
 
         }
+    }
+    private fun showCover() {
+        coverPreview.load(selectedCoverUri) {
+            crossfade(true)
+            placeholder(R.drawable.ic_controller)
+            error(R.drawable.ic_controller)
+            fallback(R.drawable.ic_controller)
+        }
+        coverButton.setText(
+            if (selectedCoverUri == null) R.string.add_cover_art else R.string.change_cover_art
+        )
     }
     private fun setupStatusSpinner(){
         val spinnerAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, GameStatus.entries.map { it.label }
@@ -86,6 +129,8 @@ class AddEditActivity : AppCompatActivity() {
         ratingBar.rating = game.rating.toFloat()
         playtimeInput.setText(game.playtimeHours.toString())
         notesInput.setText(game.notes)
+        selectedCoverUri = game.coverUri
+        showCover()
     }
     private fun saveGame(){
         val title = titleInput.text.toString().trim()
@@ -109,23 +154,29 @@ class AddEditActivity : AppCompatActivity() {
             status = GameStatus.entries[statusSpinner.selectedItemPosition],
             rating = ratingBar.rating.toInt(),
             playtimeHours = playtime,
-            notes = notesInput.text.toString().trim()
+            notes = notesInput.text.toString().trim(),
+            coverUri = selectedCoverUri
         )
-        val currentId = editingId
-        if(currentId == null){
-            AppData.games.create(game)
-            Timber.i("Game added id=${game.id}, status=${game.status}")
-            Toast.makeText(this, R.string.game_added, Toast.LENGTH_SHORT).show()
-        }else{
-            game.id = currentId
-            if(AppData.games.update(game)){
-                Timber.i("Game updated id=${game.id}, status=${game.status}")
-                Toast.makeText(this, R.string.game_updated, Toast.LENGTH_SHORT).show()
-            }else{
-                Timber.w("Update failed: game id=$currentId not found")
-                Toast.makeText(this, R.string.game_not_found, Toast.LENGTH_SHORT).show()
+        try {
+            val currentId = editingId
+            if (currentId == null) {
+                AppData.games.create(game)
+                Timber.i("Game added id=${game.id}, status=${game.status}")
+                Toast.makeText(this, R.string.game_added, Toast.LENGTH_SHORT).show()
+            } else {
+                game.id = currentId
+                if (AppData.games.update(game)) {
+                    Timber.i("Game updated id=${game.id}, status=${game.status}")
+                    Toast.makeText(this, R.string.game_updated, Toast.LENGTH_SHORT).show()
+                } else {
+                    Timber.w("Update failed: game id=$currentId not found")
+                    Toast.makeText(this, R.string.game_not_found, Toast.LENGTH_SHORT).show()
+                }
             }
+            finish()
+        }catch(e : IllegalArgumentException){
+            Timber.w("Validation failed: ${e.message}")
+            Toast.makeText(this, e.message ?: getString(R.string.error_check_values), Toast.LENGTH_LONG).show()
         }
-        finish()
     }
 }
