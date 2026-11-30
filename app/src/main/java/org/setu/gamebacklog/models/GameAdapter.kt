@@ -4,13 +4,18 @@ import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.gamebacklog.R
 import timber.log.Timber
+import android.widget.ImageView
+import coil3.load
+import coil3.request.crossfade
+import coil3.request.error
+import coil3.request.fallback
+import coil3.request.placeholder
 
 class GameAdapter(
     private var games: List<GameModel>,
@@ -24,6 +29,7 @@ class GameAdapter(
         val ratingBar: RatingBar = itemView.findViewById(R.id.cardRatingBar)
         val playtimeText: TextView = itemView.findViewById(R.id.playtimeText)
         val notesText: TextView = itemView.findViewById(R.id.notesText)
+        val coverImage: ImageView = itemView.findViewById(R.id.coverImage)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GameViewHolder {
@@ -51,6 +57,12 @@ class GameAdapter(
         } else {
             holder.notesText.visibility = View.VISIBLE
             holder.notesText.text = game.notes
+        }
+        holder.coverImage.load(game.coverUri) {
+            crossfade(true)
+            placeholder(R.drawable.ic_controller)
+            error(R.drawable.ic_controller)
+            fallback(R.drawable.ic_controller)
         }
         holder.itemView.setOnClickListener { listener.onGameClick(game) }
         holder.itemView.setOnLongClickListener { listener.onGameLongClick(game) }
