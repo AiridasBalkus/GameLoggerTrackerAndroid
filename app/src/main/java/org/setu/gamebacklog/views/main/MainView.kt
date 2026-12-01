@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.setu.gamebacklog.R
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 // Main menu View activity in MVP architecture: binds UI widgets and forwards all user interaction events to MainPresenter
 class MainView : AppCompatActivity() {
@@ -24,6 +25,7 @@ class MainView : AppCompatActivity() {
     private lateinit var completedText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         // Enable edge-to-edge transparent system bar layout rendering
         enableEdgeToEdge()

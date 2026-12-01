@@ -15,6 +15,7 @@
         <activity
             android:name=".views.main.MainView"
             android:exported="true"
+            android:theme="@style/Theme.GameBacklogTracker.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
