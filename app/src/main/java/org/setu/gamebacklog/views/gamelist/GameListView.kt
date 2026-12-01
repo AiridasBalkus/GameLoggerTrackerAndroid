@@ -1,169 +1,106 @@
 package org.setu.gamebacklog.views.gamelist
 
-import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.edit
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
-import org.setu.gamebacklog.views.addedit.AddEditView
-import org.setu.gamebacklog.models.AppData
 import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
 import org.setu.gamebacklog.models.SortOption
-import timber.log.Timber
 
-// Activity displaying the list of games with search, status filtering, and sorting
+// Game list View activity in MVP architecture: binds UI controls, delegates search/filter/sort events to GameListPresenter, and renders game adapter items
 class GameListView : AppCompatActivity(), GameListener {
 
+    // Reference to presenter handling business logic and state for game list
+    private lateinit var presenter: GameListPresenter
+
+    // UI widgets
     private lateinit var adapter: GameAdapter
     private lateinit var emptyText: TextView
-    private var searchQuery = ""
-    private var statusFilter: GameStatus? = null
-    private lateinit var prefs: SharedPreferences
     private lateinit var sortButton: Button
-    private var sortOption = SortOption.RECENT
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_game_list)
 
-        // Initialize views and preferences
+        // Bind empty state TextView and sort Button from layout XML
         emptyText = findViewById(R.id.emptyText)
-        prefs = getSharedPreferences("game_list_prefs", MODE_PRIVATE)
-        sortOption = loadSortOption()
+        sortButton = findViewById(R.id.sortButton)
 
         // Set up RecyclerView adapter and layout manager
-        adapter = GameAdapter(games = AppData.games.findAll(), listener = this)
-
+        adapter = GameAdapter(games = emptyList(), listener = this)
         val recyclerView = findViewById<RecyclerView>(R.id.gamesRecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
-        // Return button listener
-        findViewById<Button>(R.id.returnButton).setOnClickListener {
-            finish()
-        }
+        // Instantiate presenter attached to this View activity
+        presenter = GameListPresenter(this)
 
-        // Add game button listener
-        findViewById<Button>(R.id.listAddButton).setOnClickListener {
-            startActivity(Intent(this, AddEditView::class.java))
-        }
+        // Delegate return button click event to presenter
+        findViewById<Button>(R.id.returnButton).setOnClickListener { presenter.doReturn() }
 
-        // Search input text change listener
+        // Delegate add game button click event to presenter
+        findViewById<Button>(R.id.listAddButton).setOnClickListener { presenter.doAddGame() }
+
+        // Forward search text input changes to presenter
         findViewById<TextInputEditText>(R.id.searchInput).doAfterTextChanged { text ->
-            searchQuery = text?.toString()?.trim().orEmpty()
-            refreshList()
+            presenter.doSearch(text?.toString().orEmpty())
         }
 
-        // Filter chips selection listener
+        // Forward filter chip selections to presenter
         findViewById<ChipGroup>(R.id.filterChips).setOnCheckedStateChangeListener { _, checkedIds ->
-            statusFilter = when (checkedIds.firstOrNull()) {
-                R.id.chipPlaying -> GameStatus.PLAYING
-                R.id.chipBacklog -> GameStatus.BACKLOG
-                R.id.chipCompleted -> GameStatus.COMPLETED
-                R.id.chipWishlist -> GameStatus.WISHLIST
-                R.id.chipDropped -> GameStatus.DROPPED
-                else -> null
-            }
-            refreshList()
+            presenter.doFilter(statusForChip(checkedIds.firstOrNull()))
         }
-        // Sort button configuration
-        sortButton = findViewById(R.id.sortButton)
-        sortButton.setOnClickListener { showSortMenu() }
-        updateSortButtonLabel()
 
-        // Calls list load on start
-        refreshList()
-    }
-
-    // Handles game tap to edit
-    override fun onGameClick(game: GameModel) = editGame(game)
-
-    // Handles game long-press to delete
-    override fun onGameLongClick(game: GameModel): Boolean {
-        confirmDelete(game)
-        return true
+        // Forward sort button click event to presenter
+        sortButton.setOnClickListener { presenter.doOpenSortMenu() }
     }
 
     override fun onResume() {
         super.onResume()
-        // Refresh list on resume
-        if (::adapter.isInitialized) {
-            refreshList()
-        }
+        // Refresh game list data whenever activity resumes
+        presenter.doRefresh()
     }
 
-    // Filters, sorts, and updates the displayed list of games
-    private fun refreshList() {
-        val allGames = AppData.games.findAll()
+    // Handles game item click callback by delegating to presenter for editing
+    override fun onGameClick(game: GameModel) = presenter.doEditGame(game)
 
-        val games = allGames.filter { game ->
-            val matchesStatus = statusFilter == null || game.status == statusFilter
-            val matchesSearch = searchQuery.isEmpty() ||
-                    game.title.contains(searchQuery, ignoreCase = true) ||
-                    game.platform.contains(searchQuery, ignoreCase = true)
-            matchesStatus && matchesSearch
-        }.sortedWith(sortOption.comparator)
+    // Handles game item long-press callback by delegating to presenter for deletion
+    override fun onGameLongClick(game: GameModel): Boolean {
+        presenter.doRequestDelete(game)
+        return true
+    }
 
+    // Updates RecyclerView adapter dataset and toggles empty state view visibility and text
+    fun showGames(games: List<GameModel>, libraryEmpty: Boolean) {
         adapter.updateGames(games)
-
-        // Toggle empty text view visibility
         emptyText.visibility = if (games.isEmpty()) View.VISIBLE else View.GONE
-        emptyText.setText(if (allGames.isEmpty()) R.string.empty_list else R.string.no_matches)
-        Timber.d("Showing ${games.size}/${allGames.size} games, filter=$statusFilter, query='$searchQuery', sort=$sortOption")
+        emptyText.setText(if (libraryEmpty) R.string.empty_list else R.string.no_matches)
     }
 
-    // Opens edit screen for selected game
-    private fun editGame(game: GameModel) {
-        val intent = Intent(this, AddEditView::class.java)
-        intent.putExtra("id", game.id)
-        startActivity(intent)
-        Timber.d("Editing game id=${game.id}")
+    // Updates sort button label text with the active sort option name
+    fun showSortLabel(option: SortOption) {
+        sortButton.text = getString(R.string.sort_button_label, getString(option.labelRes))
     }
 
-    // Shows confirmation dialog before deleting game
-    private fun confirmDelete(game: GameModel) {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.delete_dialog_title)
-            .setMessage(getString(R.string.delete_dialog_message, game.title))
-            .setPositiveButton(R.string.delete) { _, _ ->
-                deleteGame(game)
-            }
-            .setNegativeButton(R.string.cancel) { _, _ -> Timber.d("Delete cancelled id=${game.id}") }
-            .show()
-    }
-
-    // Removes game from storage and refreshes list
-    private fun deleteGame(game: GameModel) {
-        if (AppData.games.delete(game.id)) {
-            refreshList()
-            Toast.makeText(this, getString(R.string.game_deleted, game.title), Toast.LENGTH_SHORT).show()
-            Timber.i("Deleted game id=${game.id}")
-        } else {
-            Toast.makeText(this, R.string.game_not_found, Toast.LENGTH_SHORT).show()
-            Timber.w("Delete failed, id=${game.id} not found")
-        }
-    }
-
-    // Shows popup menu for sorting options
-    private fun showSortMenu() {
+    // Displays PopupMenu with available sorting choices and marks current selection checked
+    fun showSortMenu(current: SortOption) {
         val popup = PopupMenu(this, sortButton)
         popup.menuInflater.inflate(R.menu.menu_sort, popup.menu)
 
-        // Set checked item in popup menu based on current sort option
-        val checkedId = when (sortOption) {
+        // Identify checked popup menu item based on current sort option
+        val checkedId = when (current) {
             SortOption.TITLE -> R.id.sortTitle
             SortOption.RATING -> R.id.sortRating
             SortOption.PLAYTIME -> R.id.sortPlaytime
@@ -171,6 +108,7 @@ class GameListView : AppCompatActivity(), GameListener {
         }
         popup.menu.findItem(checkedId).isChecked = true
 
+        // Delegate menu item selection to presenter
         popup.setOnMenuItemClickListener { item ->
             val selected = when (item.itemId) {
                 R.id.sortTitle -> SortOption.TITLE
@@ -179,33 +117,39 @@ class GameListView : AppCompatActivity(), GameListener {
                 R.id.sortRecent -> SortOption.RECENT
                 else -> return@setOnMenuItemClickListener false
             }
-            setSortOption(selected)
+            presenter.doSort(selected)
             true
         }
         popup.show()
     }
 
-    // Updates active sort option and saves to preferences
-    private fun setSortOption(option: SortOption) {
-        sortOption = option
-        prefs.edit { putString(KEY_SORT, option.name) }
-        updateSortButtonLabel()
-        refreshList()
-        Timber.d("Sort changed to $option")
+    // Shows confirmation dialog prompt before executing game deletion
+    fun showDeleteConfirmation(game: GameModel) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.delete_dialog_title)
+            .setMessage(getString(R.string.delete_dialog_message, game.title))
+            .setPositiveButton(R.string.delete) { _, _ -> presenter.doDelete(game) }
+            .setNegativeButton(R.string.cancel) { _, _ -> presenter.doCancelDelete(game) }
+            .show()
     }
 
-    // Loads saved sort option from preferences
-    private fun loadSortOption(): SortOption {
-        val saved = prefs.getString(KEY_SORT, null)
-        return SortOption.entries.firstOrNull { it.name == saved } ?: SortOption.RECENT
+    // Displays short Toast message from string resource ID
+    fun showMessage(@StringRes messageRes: Int) {
+        Toast.makeText(this, messageRes, Toast.LENGTH_SHORT).show()
     }
 
-    // Updates label text on sort button
-    private fun updateSortButtonLabel() {
-        sortButton.text = getString(R.string.sort_button_label, getString(sortOption.labelRes))
+    // Displays short Toast message from String text
+    fun showMessage(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
-    companion object {
-        private const val KEY_SORT = "sort_option"
+    // Converts checked layout chip view ID into corresponding GameStatus enum value
+    private fun statusForChip(chipId: Int?): GameStatus? = when (chipId) {
+        R.id.chipPlaying -> GameStatus.PLAYING
+        R.id.chipBacklog -> GameStatus.BACKLOG
+        R.id.chipCompleted -> GameStatus.COMPLETED
+        R.id.chipWishlist -> GameStatus.WISHLIST
+        R.id.chipDropped -> GameStatus.DROPPED
+        else -> null
     }
 }
