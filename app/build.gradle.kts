@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.timber)
     implementation(libs.gson)
+    implementation(libs.coil)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

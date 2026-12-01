@@ -8,3 +8,4 @@ I used Claude (Anthropic) as an assistant during development of this app. This n
 - Created a README template.
 - Github co-pilot was used to generate most of the commit messages.
 - Some Bug fixing which I wasn't able to reslove on my own (I did review the code and was only committed after building and testing it on my device.)
+- I had a bug where I used a coil version way newer than the complier could read so I used AI to help me fix it and it suggested an older one version "3.3.0"
