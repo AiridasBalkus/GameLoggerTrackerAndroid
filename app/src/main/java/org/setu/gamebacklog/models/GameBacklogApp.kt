@@ -1,4 +1,4 @@
-package org.setu.gamebacklog
+package org.setu.gamebacklog.models
 
 import android.app.Application
 import timber.log.Timber

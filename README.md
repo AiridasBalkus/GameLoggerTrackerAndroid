@@ -28,7 +28,7 @@ The app separates data, UI layouts and UI logic:
 - **Model:** `GameModel` (a Kotlin data class) and the `GameStatus` enum.
 - **Persistence:** the `GameStore` interface defines the CRUD operations, implemented by `GameMemStore` using an `ArrayList` and an `AtomicLong` id generator. The `AppData` singleton exposes one shared store to every activity. Because the activities depend on the interface rather than the implementation, a file-based store can be swapped in later without changing the UI.
 - **UI layouts:** XML layouts built with the Android Studio Layout Editor, using Material 3 components (cards, chips, outlined text fields).
-- **UI logic:** `MainActivity` (menu and summary), `GameListActivity` (RecyclerView list), `AddEditActivity` (shared add/edit form) and `GameAdapter`, which binds games to cards and reports Edit and Delete taps back to the activity through callback functions.
+- **UI logic:** `MainView` (menu and summary), `GameListView` (RecyclerView list), `AddEditView` (shared add/edit form) and `GameAdapter`, which binds games to cards and reports Edit and Delete taps back to the activity through callback functions.
 
 Class, use case and sequence diagrams are in [docs/uml.md](docs/uml.md). They are written in Mermaid, so GitHub renders them as diagrams when you open the file.
 
