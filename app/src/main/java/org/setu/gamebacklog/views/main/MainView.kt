@@ -1,63 +1,72 @@
 package org.setu.gamebacklog.views.main
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageButton
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import org.setu.gamebacklog.views.addedit.AddEditView
-import org.setu.gamebacklog.models.AppData
-import org.setu.gamebacklog.views.gamelist.GameListView
 import org.setu.gamebacklog.R
-import org.setu.gamebacklog.models.GameStatus
-import android.widget.TextView
-import android.widget.Toast
-import android.widget.ImageButton
-import timber.log.Timber
 
+// Main menu View activity in MVP architecture: binds UI widgets and forwards all user interaction events to MainPresenter
 class MainView : AppCompatActivity() {
+
+    // Reference to the presenter handling business logic and navigation for the main dashboard
+    private lateinit var presenter: MainPresenter
+
+    // TextView components for rendering backlog count summary metrics
+    private lateinit var totalText: TextView
+    private lateinit var playingText: TextView
+    private lateinit var completedText: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Enable edge-to-edge transparent system bar layout rendering
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        // Apply window insets to add system status/navigation bar padding to main root view
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        findViewById<Button>(R.id.viewGamesButton).setOnClickListener {
-            startActivity(Intent(this, GameListView::class.java))
-        }
-        findViewById<Button>(R.id.addGameButton).setOnClickListener {
-            startActivity(Intent(this, AddEditView::class.java))
-        }
-        //placeholder for ca2
-        findViewById<Button>(R.id.statsButton).setOnClickListener { showComingSoon() }
-        findViewById<Button>(R.id.settingsButton).setOnClickListener { showComingSoon() }
-        findViewById<ImageButton>(R.id.profileButton).setOnClickListener {
-            Toast.makeText(this, R.string.accounts_coming_soon, Toast.LENGTH_SHORT).show()
-        }
+        // Bind summary statistics counter TextViews from XML layout
+        totalText = findViewById(R.id.statTotalCount)
+        playingText = findViewById(R.id.statPlayingCount)
+        completedText = findViewById(R.id.statCompletedCount)
+
+        // Instantiate presenter attached to this View activity
+        presenter = MainPresenter(this)
+
+        // Delegate main menu navigation and action button click events to the presenter
+        findViewById<Button>(R.id.viewGamesButton).setOnClickListener { presenter.doShowGameList() }
+        findViewById<Button>(R.id.addGameButton).setOnClickListener { presenter.doAddGame() }
+        findViewById<Button>(R.id.statsButton).setOnClickListener { presenter.doShowStatistics() }
+        findViewById<Button>(R.id.settingsButton).setOnClickListener { presenter.doShowSettings() }
+        findViewById<ImageButton>(R.id.profileButton).setOnClickListener { presenter.doShowProfile() }
     }
+
     override fun onResume() {
         super.onResume()
-        updateStats()
+        // Request updated game backlog summary statistics from presenter whenever activity resumes
+        presenter.doLoadStats()
     }
-    private fun updateStats() {
-        val games = AppData.games.findAll()
-        val playing = games.count { it.status == GameStatus.PLAYING }
-        val completed = games.count { it.status == GameStatus.COMPLETED }
-        findViewById<TextView>(R.id.statTotalCount).text = games.size.toString()
-        findViewById<TextView>(R.id.statPlayingCount).text =
-            games.count { it.status == GameStatus.PLAYING }.toString()
-        findViewById<TextView>(R.id.statCompletedCount).text =
-            games.count { it.status == GameStatus.COMPLETED }.toString()
-        Timber.d("Stats updated: total=${games.size}, playing=$playing, completed=$completed")
+
+    // Displays updated summary stat counts (total games, currently playing, and completed games) in UI counters
+    fun showStats(total: Int, playing: Int, completed: Int) {
+        totalText.text = total.toString()
+        playingText.text = playing.toString()
+        completedText.text = completed.toString()
     }
-    private fun showComingSoon() {
-        Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show()
-        Timber.d("Placeholder feature tapped")
+
+    // Displays a short Toast message using a string resource ID passed from the presenter
+    fun showMessage(@StringRes messageRes: Int) {
+        Toast.makeText(this, messageRes, Toast.LENGTH_SHORT).show()
     }
 }
