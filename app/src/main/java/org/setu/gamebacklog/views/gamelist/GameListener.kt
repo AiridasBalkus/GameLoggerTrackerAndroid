@@ -1,4 +1,6 @@
-package org.setu.gamebacklog.models
+package org.setu.gamebacklog.views.gamelist
+
+import org.setu.gamebacklog.models.GameModel
 
 interface GameListener {
     fun onGameClick(game: GameModel)

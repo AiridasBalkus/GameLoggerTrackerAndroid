@@ -1,4 +1,4 @@
-package org.setu.gamebacklog
+package org.setu.gamebacklog.views.gamelist
 
 import android.content.Intent
 import android.content.SharedPreferences
@@ -16,15 +16,16 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
-import org.setu.gamebacklog.models.GameAdapter
-import org.setu.gamebacklog.models.GameListener
+import org.setu.gamebacklog.views.addedit.AddEditView
+import org.setu.gamebacklog.models.AppData
+import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
 import org.setu.gamebacklog.models.SortOption
 import timber.log.Timber
 
 // Activity displaying the list of games with search, status filtering, and sorting
-class GameListActivity : AppCompatActivity(), GameListener {
+class GameListView : AppCompatActivity(), GameListener {
 
     private lateinit var adapter: GameAdapter
     private lateinit var emptyText: TextView
@@ -57,7 +58,7 @@ class GameListActivity : AppCompatActivity(), GameListener {
 
         // Add game button listener
         findViewById<Button>(R.id.listAddButton).setOnClickListener {
-            startActivity(Intent(this, AddEditActivity::class.java))
+            startActivity(Intent(this, AddEditView::class.java))
         }
 
         // Search input text change listener
@@ -126,7 +127,7 @@ class GameListActivity : AppCompatActivity(), GameListener {
 
     // Opens edit screen for selected game
     private fun editGame(game: GameModel) {
-        val intent = Intent(this, AddEditActivity::class.java)
+        val intent = Intent(this, AddEditView::class.java)
         intent.putExtra("id", game.id)
         startActivity(intent)
         Timber.d("Editing game id=${game.id}")

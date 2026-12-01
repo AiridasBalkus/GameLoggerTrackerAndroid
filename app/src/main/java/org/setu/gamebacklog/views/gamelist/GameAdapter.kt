@@ -1,4 +1,4 @@
-package org.setu.gamebacklog.models
+package org.setu.gamebacklog.views.gamelist
 
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
@@ -16,6 +16,8 @@ import coil3.request.crossfade
 import coil3.request.error
 import coil3.request.fallback
 import coil3.request.placeholder
+import org.setu.gamebacklog.models.GameModel
+import org.setu.gamebacklog.models.GameStatus
 
 class GameAdapter(
     private var games: List<GameModel>,

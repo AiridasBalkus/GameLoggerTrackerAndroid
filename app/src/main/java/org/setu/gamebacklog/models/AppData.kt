@@ -1,8 +1,6 @@
-package org.setu.gamebacklog
+package org.setu.gamebacklog.models
 
 import android.content.Context
-import org.setu.gamebacklog.models.GameJSONStore
-import org.setu.gamebacklog.models.GameStore
 import java.io.File
 
 object AppData {

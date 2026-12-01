@@ -1,4 +1,4 @@
-package org.setu.gamebacklog.main
+package org.setu.gamebacklog.views.main
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,9 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import org.setu.gamebacklog.AddEditActivity
-import org.setu.gamebacklog.AppData
-import org.setu.gamebacklog.GameListActivity
+import org.setu.gamebacklog.views.addedit.AddEditView
+import org.setu.gamebacklog.models.AppData
+import org.setu.gamebacklog.views.gamelist.GameListView
 import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.GameStatus
 import android.widget.TextView
@@ -17,7 +17,7 @@ import android.widget.Toast
 import android.widget.ImageButton
 import timber.log.Timber
 
-class MainActivity : AppCompatActivity() {
+class MainView : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -29,10 +29,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.viewGamesButton).setOnClickListener {
-            startActivity(Intent(this, GameListActivity::class.java))
+            startActivity(Intent(this, GameListView::class.java))
         }
         findViewById<Button>(R.id.addGameButton).setOnClickListener {
-            startActivity(Intent(this, AddEditActivity::class.java))
+            startActivity(Intent(this, AddEditView::class.java))
         }
         //placeholder for ca2
         findViewById<Button>(R.id.statsButton).setOnClickListener { showComingSoon() }

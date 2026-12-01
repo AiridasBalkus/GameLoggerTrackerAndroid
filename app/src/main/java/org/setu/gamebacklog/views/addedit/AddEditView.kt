@@ -1,4 +1,4 @@
-package org.setu.gamebacklog
+package org.setu.gamebacklog.views.addedit
 
 import android.content.Intent
 import android.net.Uri
@@ -21,12 +21,14 @@ import coil3.request.crossfade
 import coil3.request.error
 import coil3.request.fallback
 import coil3.request.placeholder
+import org.setu.gamebacklog.models.AppData
+import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
 import timber.log.Timber
 
 // Activity for creating a new game entry or editing an existing game record in the backlog
-class AddEditActivity : AppCompatActivity() {
+class AddEditView : AppCompatActivity() {
 
     // UI input fields for entering game details
     private lateinit var titleInput: EditText

@@ -11,9 +11,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GameBacklogTracker"
-        android:name=".GameBacklogApp">
+        android:name=".models.GameBacklogApp">
         <activity
-            android:name=".main.MainActivity"
+            android:name=".views.main.MainView"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,11 +23,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".GameListActivity"
+            android:name=".views.gamelist.GameListView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".AddEditActivity"
+            android:name=".views.addedit.AddEditView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
