@@ -27,6 +27,11 @@
     <string name="back_to_menu">Back to menu</string>
     <string name="no_matches">No games match your search or filter.</string>
     <string name="error_check_values">Please check the entered values.</string>
+    <string name="sort_title">Title (A–Z)</string>
+    <string name="sort_rating">Rating (high–low)</string>
+    <string name="sort_playtime">Playtime (high–low)</string>
+    <string name="sort_recent">Recently added</string>
+    <string name="sort_button_label">Sort: %1$s</string>
     <!-- Game card -->
     <string name="delete">Delete</string>
     <string name="platform_unknown">Unknown platform</string>
