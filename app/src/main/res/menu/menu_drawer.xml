@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/navMain">
+        <item
+            android:id="@+id/navGames"
+            android:icon="@drawable/ic_list"
+            android:title="@string/my_backlog" />
+        <item
+            android:id="@+id/navAddGame"
+            android:icon="@drawable/ic_add"
+            android:title="@string/add_game" />
+        <item
+            android:id="@+id/navStatistics"
+            android:icon="@drawable/ic_stats"
+            android:title="@string/statistics" />
+    </group>
+    <group android:id="@+id/navAccount">
+        <item
+            android:id="@+id/navSettings"
+            android:icon="@drawable/ic_settings"
+            android:title="@string/settings" />
+        <item
+            android:id="@+id/navProfile"
+            android:icon="@drawable/ic_account"
+            android:title="@string/profile" />
+    </group>
+</menu>
