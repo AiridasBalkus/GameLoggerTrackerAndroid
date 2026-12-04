@@ -47,6 +47,12 @@ class GameMemStore : GameStore {
             Timber.w("Store delete: id=$id not found")
             false
         }
-
+    }
+    override fun deleteAll(): Int {
+        val count = games.size
+        games.clear()
+        lastId.set(0L)
+        Timber.d("Store deleted all $count games")
+        return count
     }
 }

@@ -67,4 +67,26 @@
     <!-- Navigation -->
     <string name="profile">Profile</string>
     <string name="open_menu">Open menu</string>
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="settings_data">Data</string>
+    <string name="delete_all_games">Delete all games</string>
+    <string name="delete_all_title">Delete all games?</string>
+    <string name="nothing_to_delete">Your backlog is already empty</string>
+    <plurals name="settings_game_count">
+        <item quantity="one">%d game in your backlog</item>
+        <item quantity="other">%d games in your backlog</item>
+    </plurals>
+    <plurals name="delete_all_message">
+        <item quantity="one">This permanently removes %d game from your backlog. This can\'t be undone.</item>
+        <item quantity="other">This permanently removes all %d games from your backlog. This can\'t be undone.</item>
+    </plurals>
+    <plurals name="all_games_deleted">
+        <item quantity="one">%d game deleted</item>
+        <item quantity="other">%d games deleted</item>
+    </plurals>
 </resources>
