@@ -89,4 +89,15 @@
         <item quantity="one">%d game deleted</item>
         <item quantity="other">%d games deleted</item>
     </plurals>
+    <!-- Statistics -->
+    <string name="stats_hours">Hours played</string>
+    <string name="stats_hours_value">%1$d h</string>
+    <string name="stats_avg_rating">Average rating</string>
+    <string name="stats_avg_rating_value">%1$.1f ★</string>
+    <string name="stats_no_rating">–</string>
+    <string name="stats_completion">Completion</string>
+    <string name="stats_completion_value">%1$d%%</string>
+    <string name="stats_by_status">By status</string>
+    <string name="stats_completion_note">Completed games out of games you own (wishlist not included).</string>
+    <string name="stats_empty">No games yet. Add some to see your stats!</string>
 </resources>
