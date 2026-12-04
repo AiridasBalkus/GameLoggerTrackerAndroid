@@ -24,6 +24,9 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".views.settings.SettingsView"
+            android:exported="false" />
+        <activity
             android:name=".views.gamelist.GameListView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

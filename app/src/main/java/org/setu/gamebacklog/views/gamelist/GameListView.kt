@@ -7,7 +7,7 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -123,9 +123,9 @@ class GameListView : AppCompatActivity(), GameListener {
         popup.show()
     }
 
-    // Shows confirmation dialog prompt before executing game deletion
+    // Shows Material confirmation dialog prompt before executing game deletion
     fun showDeleteConfirmation(game: GameModel) {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.delete_dialog_title)
             .setMessage(getString(R.string.delete_dialog_message, game.title))
             .setPositiveButton(R.string.delete) { _, _ -> presenter.doDelete(game) }
