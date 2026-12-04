@@ -64,6 +64,14 @@ class GameJSONStore(private val file: File) : GameStore {
             false
         }
     }
+    override fun deleteAll(): Int {
+        val count = games.size
+        games.clear()
+        lastId.set(0L)
+        save()
+        Timber.d("JSON store deleted all $count games")
+        return count
+    }
 
     private fun load() {
         if (!file.exists()) {
@@ -89,4 +97,5 @@ class GameJSONStore(private val file: File) : GameStore {
         file.writeText(gson.toJson(games))
         Timber.d("Saved ${games.size} games to ${file.name}")
     }
+
 }
