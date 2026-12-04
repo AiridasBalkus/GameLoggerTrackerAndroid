@@ -7,7 +7,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.Spinner
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
@@ -19,6 +18,7 @@ import coil3.request.crossfade
 import coil3.request.error
 import coil3.request.fallback
 import coil3.request.placeholder
+import com.google.android.material.appbar.MaterialToolbar
 import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
@@ -30,7 +30,7 @@ class AddEditView : AppCompatActivity() {
     private lateinit var presenter: AddEditPresenter
 
     // UI form widgets
-    private lateinit var formTitle: TextView
+    private lateinit var toolbar: MaterialToolbar
     private lateinit var titleInput: EditText
     private lateinit var platformInput: EditText
     private lateinit var statusSpinner: Spinner
@@ -55,7 +55,7 @@ class AddEditView : AppCompatActivity() {
         }
 
         // Bind UI form views from XML layout
-        formTitle = findViewById(R.id.formTitle)
+        toolbar = findViewById(R.id.toolbar)
         titleInput = findViewById(R.id.titleInput)
         platformInput = findViewById(R.id.platformInput)
         statusSpinner = findViewById(R.id.statusSpinner)
@@ -71,6 +71,7 @@ class AddEditView : AppCompatActivity() {
 
         // Instantiate presenter attached to this View activity
         presenter = AddEditPresenter(this)
+        toolbar.setNavigationOnClickListener { presenter.doCancel() }
 
         // Delegate save button click event to presenter with form field values
         saveButton.setOnClickListener {
@@ -105,7 +106,7 @@ class AddEditView : AppCompatActivity() {
 
     // Updates screen header title and save button text when editing an existing game
     fun showEditMode() {
-        formTitle.setText(R.string.edit_game_title)
+        toolbar.setTitle(R.string.edit_game_title)
         saveButton.setText(R.string.save_changes)
     }
 

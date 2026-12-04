@@ -64,4 +64,7 @@
     <!-- Profile (CA2) -->
     <string name="profile_desc">Profile and linked accounts</string>
     <string name="accounts_coming_soon">Linking Steam, PlayStation and Xbox accounts is coming in a future update</string>
+    <!-- Navigation -->
+    <string name="profile">Profile</string>
+    <string name="open_menu">Open menu</string>
 </resources>

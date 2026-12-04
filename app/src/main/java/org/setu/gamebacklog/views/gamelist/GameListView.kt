@@ -18,13 +18,13 @@ import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.GameModel
 import org.setu.gamebacklog.models.GameStatus
 import org.setu.gamebacklog.models.SortOption
+import com.google.android.material.appbar.MaterialToolbar
 
 // Game list View activity in MVP architecture: binds UI controls, delegates search/filter/sort events to GameListPresenter, and renders game adapter items
 class GameListView : AppCompatActivity(), GameListener {
 
     // Reference to presenter handling business logic and state for game list
     private lateinit var presenter: GameListPresenter
-
     // UI widgets
     private lateinit var adapter: GameAdapter
     private lateinit var emptyText: TextView
@@ -48,7 +48,7 @@ class GameListView : AppCompatActivity(), GameListener {
         presenter = GameListPresenter(this)
 
         // Delegate return button click event to presenter
-        findViewById<Button>(R.id.returnButton).setOnClickListener { presenter.doReturn() }
+        findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { presenter.doReturn() }
 
         // Delegate add game button click event to presenter
         findViewById<Button>(R.id.listAddButton).setOnClickListener { presenter.doAddGame() }
