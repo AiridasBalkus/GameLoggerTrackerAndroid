@@ -6,31 +6,22 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingTop="16dp"
-        android:paddingEnd="8dp">
-
-        <TextView
-            android:id="@+id/gamesTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/my_backlog"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/my_backlog">
 
         <Button
             android:id="@+id/sortButton"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="8dp"
             android:text="@string/sort" />
-    </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/searchLayout"
@@ -108,6 +99,14 @@
                 android:text="@string/filter_dropped" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
+    <TextView
+        android:id="@+id/listHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:alpha="0.6"
+        android:text="@string/list_hint"
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/emptyText"
@@ -135,19 +134,9 @@
         android:padding="16dp">
 
         <Button
-            android:id="@+id/returnButton"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/back_to_menu" />
-
-        <Button
             android:id="@+id/listAddButton"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
             android:text="@string/add_game" />
     </LinearLayout>
 

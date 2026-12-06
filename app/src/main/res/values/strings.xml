@@ -26,11 +26,17 @@
     <string name="empty_list">No games yet. Tap \"Add game\" to start your backlog!</string>
     <string name="back_to_menu">Back to menu</string>
     <string name="no_matches">No games match your search or filter.</string>
+    <string name="error_check_values">Please check the entered values.</string>
+    <string name="sort_title">Title (A–Z)</string>
+    <string name="sort_rating">Rating (high–low)</string>
+    <string name="sort_playtime">Playtime (high–low)</string>
+    <string name="sort_recent">Recently added</string>
+    <string name="sort_button_label">Sort: %1$s</string>
     <!-- Game card -->
-    <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="platform_unknown">Unknown platform</string>
     <string name="playtime_hours">%1$d h played</string>
+    <string name="list_hint">Tap a game to edit or long-press to delete</string>
     <!-- Add / edit form -->
     <string name="add_game_title">Add Game</string>
     <string name="edit_game_title">Edit Game</string>
@@ -41,6 +47,8 @@
     <string name="hint_playtime">Playtime (hours)</string>
     <string name="hint_notes">Notes</string>
     <string name="add_cover_art">Add cover art</string>
+    <string name="change_cover_art">Change cover art</string>
+    <string name="cover_desc">Game cover art</string>
     <string name="save">Save</string>
     <string name="save_changes">Save changes</string>
     <string name="cancel">Cancel</string>
@@ -56,4 +64,56 @@
     <!-- Profile (CA2) -->
     <string name="profile_desc">Profile and linked accounts</string>
     <string name="accounts_coming_soon">Linking Steam, PlayStation and Xbox accounts is coming in a future update</string>
+    <!-- Navigation -->
+    <string name="profile">Profile</string>
+    <string name="open_menu">Open menu</string>
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="settings_data">Data</string>
+    <string name="delete_all_games">Delete all games</string>
+    <string name="delete_all_title">Delete all games?</string>
+    <string name="nothing_to_delete">Your backlog is already empty</string>
+    <plurals name="settings_game_count">
+        <item quantity="one">%d game in your backlog</item>
+        <item quantity="other">%d games in your backlog</item>
+    </plurals>
+    <plurals name="delete_all_message">
+        <item quantity="one">This permanently removes %d game from your backlog. This can\'t be undone.</item>
+        <item quantity="other">This permanently removes all %d games from your backlog. This can\'t be undone.</item>
+    </plurals>
+    <plurals name="all_games_deleted">
+        <item quantity="one">%d game deleted</item>
+        <item quantity="other">%d games deleted</item>
+    </plurals>
+    <!-- Statistics -->
+    <string name="stats_hours">Hours played</string>
+    <string name="stats_hours_value">%1$d h</string>
+    <string name="stats_avg_rating">Average rating</string>
+    <string name="stats_avg_rating_value">%1$.1f ★</string>
+    <string name="stats_no_rating">–</string>
+    <string name="stats_completion">Completion</string>
+    <string name="stats_completion_value">%1$d%%</string>
+    <string name="stats_by_status">By status</string>
+    <string name="stats_completion_note">Completed games out of games you own (wishlist not included).</string>
+    <string name="stats_empty">No games yet. Add some to see your stats!</string>
+    <!-- Profile / Steam -->
+    <string name="profile_steam">Steam</string>
+    <string name="steam_input_hint">Steam profile URL or ID</string>
+    <string name="steam_input_helper">Your Steam profile and game details must be set to public.</string>
+    <string name="steam_link">Link Steam account</string>
+    <string name="steam_import">Import library</string>
+    <string name="steam_unlink">Unlink</string>
+    <string name="steam_avatar_desc">Steam avatar</string>
+    <string name="steam_invalid_input">Enter a Steam profile URL, SteamID64 or custom name</string>
+    <string name="steam_profile_not_found">No Steam profile found</string>
+    <string name="steam_network_error">Couldn\'t reach Steam. Check your connection and try again.</string>
+    <string name="steam_private_profile">Your game details are private. Set them to public on Steam and try again.</string>
+    <string name="steam_empty_library">No games found in this Steam library</string>
+    <string name="steam_no_key">Steam API key missing. Add STEAM_API_KEY to local.properties.</string>
+    <string name="steam_import_result">Imported %1$d new games, updated %2$d</string>
+    <string name="profile_consoles">PlayStation &amp; Xbox</string>
 </resources>

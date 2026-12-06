@@ -4,7 +4,7 @@ These diagrams describe the Game Backlog Tracker as submitted for CA1. They are 
 
 ## Class diagram
 
-The app is split into three layers: the **model** (`GameModel`, `GameStatus`), **persistence** behind the `GameStore` interface (currently `GameMemStore`, shared through the `AppData` singleton), and the **UI** (three activities plus `GameAdapter` for the RecyclerView). The adapter does not modify data itself; it reports Edit and Delete taps back to `GameListActivity` through callback functions.
+The app is split into three layers: the **model** (`GameModel`, `GameStatus`), **persistence** behind the `GameStore` interface (currently `GameMemStore`, shared through the `AppData` singleton), and the **UI** (three activities plus `GameAdapter` for the RecyclerView). The adapter does not modify data itself; it reports Edit and Delete taps back to `GameListView` through callback functions.
 
 ### Data layer
 

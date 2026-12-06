@@ -1,20 +1,27 @@
-package org.setu.gamebacklog.models
+package org.setu.gamebacklog.views.gamelist
 
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.gamebacklog.R
+import timber.log.Timber
+import android.widget.ImageView
+import coil3.load
+import coil3.request.crossfade
+import coil3.request.error
+import coil3.request.fallback
+import coil3.request.placeholder
+import org.setu.gamebacklog.models.GameModel
+import org.setu.gamebacklog.models.GameStatus
 
 class GameAdapter(
     private var games: List<GameModel>,
-    private val onEdit: (GameModel) -> Unit,
-    private val onDelete: (GameModel) -> Unit
+    private val listener: GameListener
 ) : RecyclerView.Adapter<GameAdapter.GameViewHolder>() {
 
     class GameViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -24,8 +31,7 @@ class GameAdapter(
         val ratingBar: RatingBar = itemView.findViewById(R.id.cardRatingBar)
         val playtimeText: TextView = itemView.findViewById(R.id.playtimeText)
         val notesText: TextView = itemView.findViewById(R.id.notesText)
-        val editButton: Button = itemView.findViewById(R.id.editButton)
-        val deleteButton: Button = itemView.findViewById(R.id.deleteButton)
+        val coverImage: ImageView = itemView.findViewById(R.id.coverImage)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GameViewHolder {
@@ -40,7 +46,7 @@ class GameAdapter(
         holder.titleText.text = game.title
         holder.statusText.text = game.status.label
         holder.statusText.backgroundTintList = ColorStateList.valueOf(
-            ContextCompat.getColor(context, statusColor(game.status))
+            ContextCompat.getColor(context, game.status.colorRes)
         )
         holder.platformText.text = game.platform.ifBlank {
             context.getString(R.string.platform_unknown)
@@ -54,8 +60,14 @@ class GameAdapter(
             holder.notesText.visibility = View.VISIBLE
             holder.notesText.text = game.notes
         }
-        holder.editButton.setOnClickListener { onEdit(game) }
-        holder.deleteButton.setOnClickListener { onDelete(game) }
+        holder.coverImage.load(game.coverUri) {
+            crossfade(true)
+            placeholder(R.drawable.ic_controller)
+            error(R.drawable.ic_controller)
+            fallback(R.drawable.ic_controller)
+        }
+        holder.itemView.setOnClickListener { listener.onGameClick(game) }
+        holder.itemView.setOnLongClickListener { listener.onGameLongClick(game) }
     }
 
     override fun getItemCount(): Int = games.size
@@ -63,6 +75,7 @@ class GameAdapter(
     fun updateGames(newGames: List<GameModel>) {
         games = newGames
         notifyDataSetChanged()
+        Timber.d("Adapter updated with ${newGames.size} games")
     }
     private fun statusColor(status: GameStatus): Int = when (status) {
         GameStatus.WISHLIST -> R.color.status_wishlist
