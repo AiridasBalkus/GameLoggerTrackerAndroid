@@ -7,6 +7,7 @@ import org.setu.gamebacklog.models.GameStatus
 import org.setu.gamebacklog.views.addedit.AddEditView
 import org.setu.gamebacklog.views.gamelist.GameListView
 import org.setu.gamebacklog.views.settings.SettingsView
+import org.setu.gamebacklog.views.statistics.StatisticsView
 import timber.log.Timber
 
 // Main menu Presenter in MVP architecture: calculates backlog summary statistics and handles navigation and UI events
@@ -32,8 +33,9 @@ class MainPresenter(private val view: MainView) {
     }
 
     // Placeholder navigation handlers for future Statistics
-    fun doShowStatistics() = showComingSoon()
-    // Navigates to the SettingsView activity to show settings
+    fun doShowStatistics() {
+        view.startActivity(Intent(view, StatisticsView::class.java))
+    }
     fun doShowSettings() {
         view.startActivity(Intent(view, SettingsView::class.java))
     }
