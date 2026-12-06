@@ -5,6 +5,7 @@
         android:id="@+id/actionProfile"
         android:icon="@drawable/ic_account"
         android:title="@string/profile"
+        app:actionLayout="@layout/action_profile_avatar"
         app:iconTint="?attr/colorPrimary"
         app:showAsAction="always" />
 </menu>

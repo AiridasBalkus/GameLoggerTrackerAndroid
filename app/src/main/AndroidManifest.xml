@@ -37,6 +37,9 @@
             android:name=".views.addedit.AddEditView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".views.profile.ProfileView"
+            android:exported="false" />
     </application>
 
 </manifest>

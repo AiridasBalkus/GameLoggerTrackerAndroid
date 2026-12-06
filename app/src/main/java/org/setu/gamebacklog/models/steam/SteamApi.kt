@@ -62,9 +62,26 @@ class SteamApi(private val apiKey: String) {
                 connection.disconnect()
             }
         }
+    // Full URL of the user's animated avatar (GIF), or null if they don't have one equipped.
+    // Undocumented endpoint, so any failure just means "no animated avatar".
+    suspend fun getAnimatedAvatarUrl(steamId: String): String? {
+        return try {
+            val json = get("IPlayerService/GetAnimatedAvatar/v1/", mapOf("steamid" to steamId))
+            val avatar = gson.fromJson(json, AnimatedAvatarResponse::class.java).response.avatar
+            // Steam puts the animated GIF in image_small and a still JPG in image_large,
+            // so take whichever one is a GIF, in case Valve ever swaps them
+            val path = listOfNotNull(avatar?.imageSmall, avatar?.imageLarge)
+                .firstOrNull { it.endsWith(".gif", ignoreCase = true) }
+            if (path.isNullOrBlank()) null else ITEM_IMAGE_BASE_URL + path
+        } catch (e: Exception) {
+            Timber.w(e, "Animated avatar lookup failed, using static avatar")
+            null
+        }
+    }
 
     companion object {
         // Base URL endpoint for official Steam Web API
         private const val BASE_URL = "https://api.steampowered.com/"
+        private const val ITEM_IMAGE_BASE_URL = "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/"
     }
 }

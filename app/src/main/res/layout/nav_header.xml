@@ -7,14 +7,18 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <ImageView
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/navHeaderAvatar"
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:contentDescription="@string/app_logo_desc"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
         app:srcCompat="@drawable/ic_controller"
         app:tint="?attr/colorOnPrimaryContainer" />
 
     <TextView
+        android:id="@+id/navHeaderTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"

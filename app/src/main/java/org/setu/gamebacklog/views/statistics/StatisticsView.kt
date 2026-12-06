@@ -13,10 +13,13 @@ import org.setu.gamebacklog.R
 import org.setu.gamebacklog.models.BacklogStats
 import org.setu.gamebacklog.models.GameStatus
 
-// Statistics View: formats and displays the numbers StatisticsPresenter gives it
+// Statistics View activity in MVP architecture: displays summary cards and status progress indicator bars for backlog statistics
 class StatisticsView : AppCompatActivity() {
 
+    // Reference to presenter handling statistics calculation logic
     private lateinit var presenter: StatisticsPresenter
+
+    // UI layout components
     private lateinit var emptyText: TextView
     private lateinit var content: View
     private lateinit var statusRows: LinearLayout
@@ -25,20 +28,25 @@ class StatisticsView : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_statistics)
 
+        // Bind layout controls from XML
         emptyText = findViewById(R.id.statsEmptyText)
         content = findViewById(R.id.statsContent)
         statusRows = findViewById(R.id.statusRows)
 
+        // Instantiate presenter attached to this View activity
         presenter = StatisticsPresenter(this)
 
+        // Delegate toolbar navigation back click to presenter
         findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { presenter.doReturn() }
     }
 
     override fun onResume() {
         super.onResume()
+        // Load latest backlog statistics whenever activity resumes
         presenter.doLoadStats()
     }
 
+    // Populates metric summary cards and dynamically inflates progress indicator rows for each GameStatus category
     fun showStats(stats: BacklogStats) {
         emptyText.visibility = View.GONE
         content.visibility = View.VISIBLE
@@ -69,12 +77,13 @@ class StatisticsView : AppCompatActivity() {
         }
     }
 
+    // Displays empty state message view when no games are present in backlog
     fun showEmpty() {
         emptyText.visibility = View.VISIBLE
         content.visibility = View.GONE
     }
 
-    // Fills one of the included summary cards
+    // Populates a summary card view with string values and resource labels
     private fun setCard(cardId: Int, value: String, @StringRes labelRes: Int) {
         val card = findViewById<View>(cardId)
         card.findViewById<TextView>(R.id.statValue).text = value

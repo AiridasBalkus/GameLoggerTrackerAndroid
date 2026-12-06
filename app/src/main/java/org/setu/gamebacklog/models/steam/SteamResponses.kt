@@ -28,3 +28,9 @@ data class SteamGame(
     val name: String? = null,
     @SerializedName("playtime_forever") val playtimeForever: Int = 0 // Playtime accumulated in minutes
 )
+data class AnimatedAvatarResponse(val response: AnimatedAvatarResult = AnimatedAvatarResult())
+data class AnimatedAvatarResult(val avatar: AnimatedAvatar? = null)
+data class AnimatedAvatar(
+    @SerializedName("image_large") val imageLarge: String? = null,
+    @SerializedName("image_small") val imageSmall: String? = null
+)
