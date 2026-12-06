@@ -97,5 +97,13 @@ class GameJSONStore(private val file: File) : GameStore {
         file.writeText(gson.toJson(games))
         Timber.d("Saved ${games.size} games to ${file.name}")
     }
-
+    override fun createAll(newGames: List<GameModel>) {
+        newGames.forEach { it.validate() }       // check them all first, so a bad game doesn't leave a half-import
+        newGames.forEach { game ->
+            game.id = lastId.incrementAndGet()
+            games.add(game)
+        }
+        save()                                   // one file write instead of one per game
+        Timber.d("JSON store created ${newGames.size} games")
+    }
 }

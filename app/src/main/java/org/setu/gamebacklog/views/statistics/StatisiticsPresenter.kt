@@ -4,9 +4,10 @@ import org.setu.gamebacklog.models.AppData
 import org.setu.gamebacklog.models.BacklogStats
 import timber.log.Timber
 
-// Statistics Presenter: loads the games, calculates the stats and decides between stats and empty state
+// Statistics Presenter in MVP architecture: loads games from repository, computes backlog statistics, and updates view state
 class StatisticsPresenter(private val view: StatisticsView) {
 
+    // Calculates summary statistics from repository games or instructs view to render empty state layout
     fun doLoadStats() {
         val games = AppData.games.findAll()
         if (games.isEmpty()) {
@@ -19,6 +20,7 @@ class StatisticsPresenter(private val view: StatisticsView) {
         view.showStats(stats)
     }
 
+    // Finishes statistics view activity
     fun doReturn() {
         view.finish()
     }

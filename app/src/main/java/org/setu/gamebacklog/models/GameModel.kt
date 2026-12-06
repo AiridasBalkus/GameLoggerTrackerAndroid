@@ -8,7 +8,8 @@ data class GameModel (
     var rating: Int = 0,
     var playtimeHours: Int = 0,
     var notes: String = "",
-    var coverUri: String? = null
+    var coverUri: String? = null,
+    var steamAppId: Long? = null
 ) {
     fun validate() {
         require(title.isNotBlank()) { "Title must not be empty." }

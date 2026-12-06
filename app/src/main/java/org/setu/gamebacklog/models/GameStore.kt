@@ -7,4 +7,5 @@ interface GameStore {
     fun update(game: GameModel): Boolean
     fun delete(id: Long): Boolean
     fun deleteAll(): Int
+    fun createAll(newGames: List<GameModel>)
 }
