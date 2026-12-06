@@ -55,4 +55,12 @@ class GameMemStore : GameStore {
         Timber.d("Store deleted all $count games")
         return count
     }
+    override fun createAll(newGames: List<GameModel>) {
+        newGames.forEach { it.validate() }       // check them all first, so a bad game doesn't leave a half-import
+        newGames.forEach { game ->
+            game.id = lastId.incrementAndGet()
+            games.add(game)
+        }
+        Timber.d("JSON store created ${newGames.size} games")
+    }
 }
