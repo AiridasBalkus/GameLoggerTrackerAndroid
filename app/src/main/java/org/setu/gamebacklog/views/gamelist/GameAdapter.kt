@@ -46,7 +46,7 @@ class GameAdapter(
         holder.titleText.text = game.title
         holder.statusText.text = game.status.label
         holder.statusText.backgroundTintList = ColorStateList.valueOf(
-            ContextCompat.getColor(context, statusColor(game.status))
+            ContextCompat.getColor(context, game.status.colorRes)
         )
         holder.platformText.text = game.platform.ifBlank {
             context.getString(R.string.platform_unknown)
